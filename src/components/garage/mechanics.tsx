@@ -8,7 +8,7 @@ import {
   Lightbulb,
   Link2,
   Snowflake,
-  Sun,
+  EvCharger,
   Truck,
   Wrench,
   Zap,
@@ -29,7 +29,7 @@ const icons: Record<MechanicalIcon, LucideIcon> = {
   hitch: Link2,
   trailer: Truck,
   spark: Zap,
-  lights: Sun,
+  ev: EvCharger,
 };
 
 /**

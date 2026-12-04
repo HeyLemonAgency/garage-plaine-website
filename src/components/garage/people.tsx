@@ -33,16 +33,21 @@ export function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
+/** Whether the site offers WhatsApp for this contact (not for the workshop, 03.12.2026). */
+export function hasWhatsapp(contact: Contact): boolean {
+  return contact.whatsapp !== false;
+}
+
 /**
  * A WhatsApp chat with this contact, or with the garage's WhatsApp (named for the right
  * department) when the contact has no number of their own.
  */
 export function whatsappHref(contact: Contact, text?: string): string {
-  const own = Boolean(contact.whatsapp);
+  const own = typeof contact.whatsapp === "string" ? contact.whatsapp : null;
   const opening = own
     ? `Bonjour ${contact.name.split(" ")[0]}, `
     : `Bonjour, une question pour ${contact.forWhom ?? contact.role.toLowerCase()} (${contact.name}) : `;
-  return `${contact.whatsapp ?? garage.whatsapp}?text=${encodeURIComponent(text ?? opening)}`;
+  return `${own ?? garage.whatsapp}?text=${encodeURIComponent(text ?? opening)}`;
 }
 
 /** The same three ways to reach anyone on the site: call, WhatsApp, e-mail. */
@@ -64,20 +69,22 @@ export function ContactActions({
         <Phone aria-hidden="true" />
         <span>{phone.label}</span>
       </a>
-      <a
-        className="contact-action contact-action-wa"
-        href={whatsappHref(contact)}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={
-          contact.whatsapp
-            ? `WhatsApp, ${contact.name} (nouvel onglet)`
-            : `WhatsApp du garage, pour ${contact.forWhom ?? contact.role.toLowerCase()} (nouvel onglet)`
-        }
-      >
-        <WhatsAppIcon />
-        <span>WhatsApp</span>
-      </a>
+      {hasWhatsapp(contact) && (
+        <a
+          className="contact-action contact-action-wa"
+          href={whatsappHref(contact)}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={
+            contact.whatsapp
+              ? `WhatsApp, ${contact.name} (nouvel onglet)`
+              : `WhatsApp du garage, pour ${contact.forWhom ?? contact.role.toLowerCase()} (nouvel onglet)`
+          }
+        >
+          <WhatsAppIcon />
+          <span>WhatsApp</span>
+        </a>
+      )}
       <a
         className="contact-action contact-action-mail"
         href={`mailto:${contact.email}`}
@@ -124,9 +131,20 @@ const initials = (name: string) =>
     .join("")
     .slice(0, 2);
 
-function TeamMember({ contact }: { contact: Contact }) {
+/** One person of the team: portrait, role, name, then call / WhatsApp / e-mail. */
+export function TeamMember({
+  contact,
+  note,
+  chosen = false,
+}: {
+  contact: Contact;
+  /** What to call this person for (/rendez-vous). */
+  note?: string;
+  /** The service the visitor came for (/rendez-vous?besoin=…). */
+  chosen?: boolean;
+}) {
   return (
-    <div className="staff-item">
+    <div className={chosen ? "staff-item is-chosen" : "staff-item"}>
       {contact.photo ? (
         <Portrait contact={contact} className="staff-photo" />
       ) : (
@@ -139,6 +157,7 @@ function TeamMember({ contact }: { contact: Contact }) {
         {contact.title ? ` · ${contact.title}` : ""}
       </div>
       <h3>{contact.name}</h3>
+      {note && <p className="staff-note">{note}</p>}
       <ContactActions contact={contact} className="contact-actions-stack" showEmail />
     </div>
   );

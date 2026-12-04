@@ -7,7 +7,7 @@ import {
   Disc3,
   Hand,
   Laptop,
-  Lightbulb,
+  EvCharger,
   Minimize2,
   Snowflake,
   Wrench,
@@ -25,7 +25,7 @@ const STOPS = workshopTour.length;
 const icons: Record<WorkshopIcon, LucideIcon> = {
   diagnostic: Laptop,
   ac: Snowflake,
-  lights: Lightbulb,
+  ev: EvCharger,
   tyres: Disc3,
   service: Wrench,
   electrics: Zap,

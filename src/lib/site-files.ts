@@ -5,6 +5,7 @@ import {
   faqs,
   garage,
   mechanicalServices,
+  onlineBooking,
   salesServices,
   suzukiYears,
   team,
@@ -55,7 +56,9 @@ export const sitePages = [
     path: "/rendez-vous",
     name: "Rendez-vous",
     priority: 0.8,
-    about: "Demande de rendez-vous en ligne pour l’atelier, la carrosserie ou un essai.",
+    about: onlineBooking
+      ? "Demande de rendez-vous en ligne pour l’atelier, la carrosserie ou un essai."
+      : "Rendez-vous par téléphone : le bon numéro pour l’atelier, la carrosserie ou un essai.",
   },
   {
     path: "/contact",
@@ -155,7 +158,9 @@ export function llmsTxt(): string {
     `- Marque représentée : Suzuki (concessionnaire depuis ${suzukiYears} ans)`,
     `- Paiement WIR : ${wirRates.map(([k, v]) => `${k} ${v}`).join(", ")}`,
     `- Stock de véhicules : publié en direct sur Autolina et visible sur ${absoluteUrl("/vehicules")}`,
-    `- Rendez-vous : demande en ligne sur ${absoluteUrl("/rendez-vous")} (le garage confirme) ou au ${garage.phone}`,
+    onlineBooking
+      ? `- Rendez-vous : demande en ligne sur ${absoluteUrl("/rendez-vous")} (le garage confirme) ou au ${garage.phone}`
+      : `- Rendez-vous : par téléphone, au ${garage.phone} pour l’atelier et la carrosserie, au ${team.vente.mobile} pour la vente et les essais`,
     "",
     "## Prestations",
     "",

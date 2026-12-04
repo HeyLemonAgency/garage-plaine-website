@@ -16,7 +16,7 @@ export const appointmentTopics = [
       "Réparation ou diagnostic",
       "Pneus et géométrie",
       "Climatisation",
-      "Électricité ou feux diurnes",
+      "Électricité ou véhicule électrique",
       "Attelage ou remorque",
       "Autre travail",
     ],

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/atelier")({
       title: "Atelier Suzuki et toutes marques à Denges",
       crumb: "Atelier",
       description:
-        "Atelier toutes marques à Denges : entretien, diagnostic, pneus, géométrie, climatisation et attelages, spécialité Suzuki. Rendez-vous en ligne.",
+        "Atelier toutes marques à Denges : entretien, diagnostic, pneus, géométrie, climatisation et attelages, véhicules électriques, spécialité Suzuki. Rendez-vous par téléphone.",
       faqs: faqs.atelier,
     }),
   component: Atelier,

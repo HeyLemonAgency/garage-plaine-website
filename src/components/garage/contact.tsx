@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { departments, garage, team, type DepartmentId } from "@/lib/garage";
-import { OpenStatus, WhatsAppIcon, whatsappHref } from "./people";
+import { OpenStatus, WhatsAppIcon, hasWhatsapp, whatsappHref } from "./people";
 import { verifierMessage } from "@/lib/lemon";
 import {
   Honeypot,
@@ -318,7 +318,7 @@ export function ContactBand({
             Une question ? <span className="nowrap">Parlons-en.</span>
           </h2>
           <p>
-            Lundi à vendredi : 7h30 – 12h / 13h30 – 18h (vendredi 17h)
+            Lundi à vendredi : 7h30 – 12h / 13h30 – 17h30 (vendredi 17h)
             <br />
             Samedi : sur rendez-vous
           </p>
@@ -335,19 +335,22 @@ export function ContactBand({
               <Phone aria-hidden="true" />
               {garage.phone}
             </a>
-            <a
-              className="contact-cta-chip"
-              href={
-                trade && trade !== "vente"
-                  ? whatsappHref(team[trade])
-                  : whatsappHref(team.vente, "Bonjour, ")
-              }
-              target="_blank"
-              rel="noreferrer"
-            >
-              <WhatsAppIcon />
-              WhatsApp
-            </a>
+            {/* No WhatsApp for the workshop (the garage, 03.12.2026): the phone only. */}
+            {(!trade || hasWhatsapp(team[trade])) && (
+              <a
+                className="contact-cta-chip"
+                href={
+                  trade && trade !== "vente"
+                    ? whatsappHref(team[trade])
+                    : whatsappHref(team.vente, "Bonjour, ")
+                }
+                target="_blank"
+                rel="noreferrer"
+              >
+                <WhatsAppIcon />
+                WhatsApp
+              </a>
+            )}
           </div>
           <div className="contact-cta-links">
             <Link

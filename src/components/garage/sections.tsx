@@ -25,7 +25,7 @@ import { garage, services, suzukiRange, suzukiYears, team, type Contact } from "
 import { CountUp } from "./interactive";
 import { HeroLights } from "./hero-lights";
 import { serviceIcons } from "./service-icons";
-import { OpenStatus, Portrait, WhatsAppIcon, whatsappHref } from "./people";
+import { OpenStatus, Portrait, WhatsAppIcon, hasWhatsapp, whatsappHref } from "./people";
 import suzukiLake from "@/assets/suzuki-lake.webp";
 import heroVitara from "@/assets/hero-vitara.webp";
 import hero640 from "@/assets/hero-vitara-640.webp";
@@ -235,19 +235,21 @@ function HeroConcierge({ stockTotal }: { stockTotal: number | null }) {
               <Phone />
               {intent.phone}
             </a>
-            <a
-              className="concierge-wa"
-              href={whatsappHref(intent.contact)}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={
-                intent.contact.whatsapp
-                  ? `WhatsApp, ${intent.contact.name} (nouvel onglet)`
-                  : `WhatsApp du garage, pour ${intent.contact.forWhom ?? intent.contact.role.toLowerCase()} (nouvel onglet)`
-              }
-            >
-              <WhatsAppIcon />
-            </a>
+            {hasWhatsapp(intent.contact) && (
+              <a
+                className="concierge-wa"
+                href={whatsappHref(intent.contact)}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={
+                  intent.contact.whatsapp
+                    ? `WhatsApp, ${intent.contact.name} (nouvel onglet)`
+                    : `WhatsApp du garage, pour ${intent.contact.forWhom ?? intent.contact.role.toLowerCase()} (nouvel onglet)`
+                }
+              >
+                <WhatsAppIcon />
+              </a>
+            )}
           </span>
         </div>
       </div>

@@ -10,6 +10,13 @@ import tiagoPhoto from "@/assets/team-tiago-bessa.webp";
  */
 export const suzukiYears = 30;
 
+/**
+ * Online booking (the /rendez-vous planner). Off at the garage's request of 03.12.2026
+ * (« pour le moment »): /rendez-vous then gives the right number per service. To switch it
+ * back on: true here, then the texts listed in roadmap.md (« Prise de rendez-vous en ligne »).
+ */
+export const onlineBooking = false;
+
 export const garage = {
   name: "Garage Carrosserie de la Plaine",
   /** Names the garage also goes by (short form, logo); the name above is the one shown. */
@@ -38,30 +45,31 @@ export const garage = {
   mapEmbed:
     "https://www.google.com/maps?q=Garage+Carrosserie+de+la+Plaine,+Route+de+la+Plaine+20,+1026+Denges&hl=fr&output=embed",
   hours: [
-    ["Lundi – jeudi", "7h30 – 12h / 13h30 – 18h"],
+    ["Lundi – jeudi", "7h30 – 12h / 13h30 – 17h30"],
     ["Vendredi", "7h30 – 12h / 13h30 – 17h"],
     ["Samedi", "Sur rendez-vous"],
   ],
 } as const;
 
 // Opening periods per weekday (0 = Sunday), in minutes since midnight, Swiss time.
-// Saturday is by appointment only, Sunday closed.
+// Saturday is by appointment only, Sunday closed. Monday to Thursday until 17h30, Friday 17h
+// (the garage, 03.12.2026).
 export const schedule: Record<number, readonly (readonly [number, number])[]> = {
   1: [
     [450, 720],
-    [810, 1080],
+    [810, 1050],
   ],
   2: [
     [450, 720],
-    [810, 1080],
+    [810, 1050],
   ],
   3: [
     [450, 720],
-    [810, 1080],
+    [810, 1050],
   ],
   4: [
     [450, 720],
-    [810, 1080],
+    [810, 1050],
   ],
   5: [
     [450, 720],
@@ -76,8 +84,12 @@ export type Contact = {
   email: string;
   mobile?: string;
   mobileHref?: string;
-  /** WhatsApp chat link (wa.me) on the same mobile, for photos of a car to sell. */
-  whatsapp?: string;
+  /**
+   * WhatsApp chat link (wa.me) on the same mobile, for photos of a car to sell. Without one,
+   * the garage's WhatsApp is offered for this contact; false: no WhatsApp at all (the
+   * workshop, at the garage's request of 03.12.2026).
+   */
+  whatsapp?: string | false;
   /** A real portrait (imported from src/assets); without one, a "photo à venir" frame shows. */
   photo?: string;
   /** « pour l’atelier mécanique »: who a message to the garage's WhatsApp is for. */
@@ -100,6 +112,7 @@ export const team = {
     name: "Jérôme Baatard",
     title: "Brevet fédéral",
     email: "jerome.baatard@garageplaine.ch",
+    whatsapp: false,
   },
   carrosserie: {
     role: "Carrosserie",
@@ -113,7 +126,7 @@ export const team = {
 export const departments = [
   { id: "vente", label: "Achat d’un véhicule", contact: team.vente },
   { id: "reprise", label: "Reprise de mon véhicule", contact: team.vente },
-  { id: "atelier", label: "Rendez-vous à l’atelier", contact: team.atelier },
+  { id: "atelier", label: "Atelier mécanique", contact: team.atelier },
   { id: "carrosserie", label: "Carrosserie ou devis", contact: team.carrosserie },
   { id: "autre", label: "Autre demande", contact: team.vente },
 ] as const;
@@ -144,13 +157,14 @@ export const mechanicalServices = [
   "Vente et pose d’attelages",
   "Entretien de remorques de transport",
   "Travaux sur mesure en mécanique et électricité",
-  "Installation de feux diurnes",
+  "Entretien de véhicules électriques",
 ] as const;
 
 /**
  * The workshop tour on the services page: points in the real workshop photo
  * (workshop-tour.webp, positions as shares of its width and height) and the services
- * each one stands for. The last stop has no point: hitches and trailers are not in the shot.
+ * each one stands for. The last two stops have no point: electric vehicles, hitches and trailers
+ * are not in the shot.
  */
 const mechanicalServicesText = mechanicalServices.join(", ").replace(/^./, (c) => c.toUpperCase());
 
@@ -164,7 +178,7 @@ export const mechanicalCards = [
   { icon: "hitch", title: "Attelages", text: mechanicalServices[5] },
   { icon: "trailer", title: "Remorques", text: mechanicalServices[6] },
   { icon: "spark", title: "Mécanique et électricité", text: mechanicalServices[7] },
-  { icon: "lights", title: "Feux diurnes", text: mechanicalServices[8] },
+  { icon: "ev", title: "Véhicules électriques", text: mechanicalServices[8] },
 ] as const;
 export type MechanicalIcon = (typeof mechanicalCards)[number]["icon"];
 
@@ -173,7 +187,7 @@ export const workshopFacts = {
   figures: [
     {
       value: String(mechanicalServices.length),
-      label: "prestations, de l’entretien aux feux diurnes",
+      label: "prestations, de l’entretien aux véhicules électriques",
     },
     { value: "Toutes", label: "marques, des plus anciennes aux plus récentes" },
     { value: "Brevet", label: "fédéral pour votre interlocuteur, Jérôme Baatard" },
@@ -202,14 +216,6 @@ export const workshopTour = [
     point: [0.459, 0.341],
   },
   {
-    id: "feux",
-    icon: "lights",
-    title: "Feux diurnes",
-    place: "L’avant du véhicule",
-    services: [mechanicalServices[8]],
-    point: [0.607, 0.426],
-  },
-  {
     id: "pneus",
     icon: "tyres",
     title: "Pneus & géométrie",
@@ -232,6 +238,14 @@ export const workshopTour = [
     place: "À bord",
     services: [mechanicalServices[7]],
     point: [0.862, 0.36],
+  },
+  {
+    id: "electriques",
+    icon: "ev",
+    title: "Véhicules électriques",
+    place: "Et aussi",
+    services: [mechanicalServices[8]],
+    point: null,
   },
   {
     id: "attelages",
@@ -390,7 +404,7 @@ export const googleReviews = [
 
 /** Questions and answers, written from the facts above; each set appears on one page only. */
 export type Faq = { q: string; a: string };
-// « Lundi – jeudi : 7h30 – 12h / 13h30 – 18h ; vendredi : … ; samedi : sur rendez-vous »
+// « Lundi – jeudi : 7h30 – 12h / 13h30 – 17h30 ; vendredi : … ; samedi : sur rendez-vous »
 /** A phone number inside a sentence never breaks across two lines. */
 const tel = (n: string) => n.replace(/ /g, "\u00a0");
 
@@ -416,7 +430,7 @@ export const faqs = {
     },
     {
       q: "Comment prendre rendez-vous au garage ?",
-      a: `Par téléphone au ${tel(garage.phone)}, ou en ligne : choisissez le service (atelier, carrosserie ou vente), le jour et le moment qui vous conviennent, et le garage vous confirme le rendez-vous.`,
+      a: `Par téléphone : au ${tel(garage.phone)} pour l’atelier et la carrosserie, au ${tel(team.vente.mobile)} pour la vente et les essais. La personne du service concerné fixe le rendez-vous avec vous.`,
     },
     {
       q: "Peut-on faire le plein en dehors des heures d’ouverture ?",
@@ -462,7 +476,7 @@ export const faqs = {
     },
     {
       q: "Puis-je essayer un véhicule avant de l’acheter ?",
-      a: `Oui. Demandez un essai sur route à ${team.vente.name}, au service vente (${tel(team.vente.mobile)}), ou en ligne depuis l’annonce qui vous intéresse.`,
+      a: `Oui. Demandez un essai sur route à ${team.vente.name}, au service vente, par téléphone ou par WhatsApp au ${tel(team.vente.mobile)}, en lui indiquant l’annonce qui vous intéresse.`,
     },
     {
       q: "Proposez-vous un financement ou un leasing ?",
@@ -484,17 +498,17 @@ export const faqs = {
     },
     {
       q: "Où faire l’entretien de ma Suzuki près de Morges ou de Lausanne ?",
-      a: `À l’atelier du Garage Carrosserie de la Plaine à Denges, spécialiste Suzuki : services, diagnostic, pneus, climatisation et réparations, avec ${team.atelier.name}, titulaire d’un brevet fédéral. Rendez-vous en ligne ou au ${tel(garage.phone)}.`,
+      a: `À l’atelier du Garage Carrosserie de la Plaine à Denges, spécialiste Suzuki : services, diagnostic, pneus, climatisation et réparations, avec ${team.atelier.name}, titulaire d’un brevet fédéral. Rendez-vous au ${tel(garage.phone)}.`,
     },
     {
       q: "Peut-on essayer une Suzuki avant de l’acheter ?",
-      a: `Oui : essai sur route sur rendez-vous, au départ du garage à Denges. Demandez-le en ligne ou appelez ${team.vente.name} au ${tel(team.vente.mobile)}.`,
+      a: `Oui : essai sur route sur rendez-vous, au départ du garage à Denges. Appelez ${team.vente.name} au ${tel(team.vente.mobile)} ou écrivez-lui sur WhatsApp.`,
     },
   ],
   contact: [
     {
       q: "Le garage est-il ouvert le samedi ?",
-      a: "Le samedi, le garage vous reçoit sur rendez-vous. Du lundi au jeudi, il est ouvert de 7h30 à 12h et de 13h30 à 18h ; le vendredi, jusqu’à 17h.",
+      a: "Le samedi, le garage vous reçoit sur rendez-vous. Du lundi au jeudi, il est ouvert de 7h30 à 12h et de 13h30 à 17h30 ; le vendredi, jusqu’à 17h.",
     },
     {
       q: "Acceptez-vous les paiements en WIR ?",
