@@ -95,7 +95,8 @@ export const sitePages = [
     path: "/confidentialite",
     name: "Confidentialité",
     priority: 0.2,
-    about: "Traitement des demandes de contact et contenus externes.",
+    about:
+      "Qui traite vos données, ce que deviennent vos demandes, avec qui elles sont partagées et vos droits.",
   },
 ] as const;
 

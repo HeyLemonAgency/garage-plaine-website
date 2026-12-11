@@ -1112,6 +1112,23 @@ button {
   font-size: var(--fs-13);
   margin: 0 0 18px;
 }
+/* Legal pages: several short sections, lists read like the paragraphs around them. */
+.legal-text h2:not(:first-child) {
+  margin-top: 40px;
+}
+.legal-text ul {
+  color: var(--muted-foreground);
+  font-size: var(--fs-13);
+  margin: 0 0 18px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.legal-text li {
+  margin-bottom: 8px;
+}
+.legal-text li strong {
+  color: var(--foreground);
+}
 /* Photos fill their column; portraits and logos keep their own size. */
 .detail-layout img:not(.portrait, .wir-logo) {
   width: 100%;
