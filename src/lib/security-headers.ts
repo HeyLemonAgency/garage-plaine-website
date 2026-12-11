@@ -28,7 +28,9 @@ export const contentSecurityPolicy = [
 
 export const securityHeaders: Record<string, string> = {
   "Content-Security-Policy": contentSecurityPolicy,
-  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  // No includeSubDomains: the garage's Infomaniak mail shortcuts (webmail.garageplaine.ch…)
+  // have no certificate of their own and would be locked out of browsers for a year.
+  "Strict-Transport-Security": "max-age=31536000",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
   "Referrer-Policy": "strict-origin-when-cross-origin",
