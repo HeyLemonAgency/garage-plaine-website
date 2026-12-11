@@ -19,7 +19,7 @@ const stationFacts = [
   { icon: Clock, title: "24h/24 – 7j/7", text: "Station-service" },
   { icon: Fuel, title: "Essence Jubin", text: "Carburants de qualité" },
   { icon: CreditCard, title: "Jubin Card", text: "Sur commande" },
-  { icon: MapPin, title: "Denges", text: "Route de la Plaine 20" },
+  { icon: MapPin, title: "Denges", text: "Route de la Plaine\u00a020" },
 ] as const;
 
 function Station() {

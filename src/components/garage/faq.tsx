@@ -1,5 +1,24 @@
 import { ChevronDown } from "lucide-react";
-import type { Faq } from "@/lib/garage";
+import { suzukiRange, type Faq } from "@/lib/garage";
+
+// Model names never split across two lines (« S- / Cross », « e / Vitara »).
+const twoPartNames = new RegExp(
+  `(${suzukiRange
+    .map((m) => m.name)
+    .filter((n) => /[ -]/.test(n))
+    .join("|")})`,
+);
+function keepNames(text: string) {
+  return text.split(twoPartNames).map((part, i) =>
+    i % 2 ? (
+      <span className="nowrap" key={i}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
 
 /**
  * Questions and answers in plain text, open to read and to quote: the same set is published
@@ -29,10 +48,10 @@ export function FaqSection({
           {items.map((f, i) => (
             <details key={f.q} className="faq-item" {...(i === 0 ? { open: true } : {})}>
               <summary>
-                <h3>{f.q}</h3>
+                <h3>{keepNames(f.q)}</h3>
                 <ChevronDown aria-hidden="true" />
               </summary>
-              <p>{f.a}</p>
+              <p>{keepNames(f.a)}</p>
             </details>
           ))}
         </div>

@@ -164,7 +164,10 @@ function Offre() {
                 <p className="field-hint">
                   {model.kind} · {model.text}{" "}
                   <a href={model.url} target="_blank" rel="noreferrer" className="text-link">
-                    Sur suzuki.ch <ArrowUpRight className="inline size-3" />
+                    Sur{" "}
+                    <span className="nowrap">
+                      suzuki.ch <ArrowUpRight className="inline size-3" />
+                    </span>
                     <span className="sr-only"> (nouvel onglet)</span>
                   </a>
                 </p>

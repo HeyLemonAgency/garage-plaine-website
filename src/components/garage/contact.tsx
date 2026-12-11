@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -39,7 +39,9 @@ export function Hours() {
       {garage.hours.map(([day, time]) => (
         <div className="hours-row" key={day}>
           <span>{day}</span>
-          <span>{time}</span>
+          <span>
+            <HoursTime time={time} />
+          </span>
         </div>
       ))}
     </div>
@@ -318,7 +320,9 @@ export function ContactBand({
             Une question ? <span className="nowrap">Parlons-en.</span>
           </h2>
           <p>
-            Lundi à vendredi : 7h30 – 12h / 13h30 – 17h30 (vendredi 17h)
+            Lundi à vendredi : <span className="nowrap">7h30 – 12h</span> /{" "}
+            <span className="nowrap">13h30 – 17h30</span>{" "}
+            <span className="nowrap">(vendredi 17h)</span>
             <br />
             Samedi : sur rendez-vous
           </p>
@@ -409,5 +413,19 @@ export function Location({ station = false }: { station?: boolean }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** « 7h30 – 12h / 13h30 – 17h30 »: each range stays on one line, a line breaks only at « / ». */
+export function HoursTime({ time }: { time: string }) {
+  return (
+    <>
+      {time.split(" / ").map((range, i) => (
+        <Fragment key={range}>
+          {i > 0 && " / "}
+          <span className="nowrap">{range}</span>
+        </Fragment>
+      ))}
+    </>
   );
 }

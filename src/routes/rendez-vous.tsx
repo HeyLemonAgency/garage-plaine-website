@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro, photos } from "@/components/garage/sections";
 import { AppointmentPlanner } from "@/components/garage/appointment";
 import { OpenStatus, TeamMember } from "@/components/garage/people";
+import { HoursTime } from "@/components/garage/contact";
 import { garage, onlineBooking, team } from "@/lib/garage";
 import { pageHead } from "@/lib/seo";
 import { appointmentTopics, isTopicId, type TopicId } from "@/lib/appointment";
@@ -105,7 +106,7 @@ function PhoneBooking({ besoin, listings }: { besoin?: TopicId; listings: string
           <ul className="booking-hours" aria-label="Horaires">
             {garage.hours.map(([day, time]) => (
               <li key={day}>
-                <strong>{day}</strong> {time}
+                <strong>{day}</strong> <HoursTime time={time} />
               </li>
             ))}
           </ul>

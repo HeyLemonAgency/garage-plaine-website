@@ -272,7 +272,7 @@ export function WorkshopTour() {
         ) : (
           <div className="tour-card-body" key="overview">
             <span className="tour-step">Visite de l’atelier</span>
-            <h3>{STOPS} étapes, toutes nos prestations.</h3>
+            <h3>{STOPS} étapes à travers notre atelier.</h3>
             <p>Explorez l’atelier et choisissez un point, ou laissez-vous guider.</p>
           </div>
         )}
