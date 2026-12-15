@@ -92,6 +92,13 @@ export const sitePages = [
   },
   { path: "/wir", name: "Partenariat WIR", priority: 0.4, about: "Conditions de paiement en WIR." },
   {
+    path: "/mentions-legales",
+    name: "Mentions légales",
+    priority: 0.2,
+    about:
+      "L’entreprise qui publie le site (Garage de la Plaine Sàrl, IDE, siège), son hébergement et l’usage de son contenu.",
+  },
+  {
     path: "/confidentialite",
     name: "Confidentialité",
     priority: 0.2,

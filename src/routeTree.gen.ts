@@ -16,6 +16,7 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EntrepriseRouteImport } from './routes/entreprise'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as OffreRouteImport } from './routes/offre'
 import { Route as RendezVousRouteImport } from './routes/rendez-vous'
 import { Route as RepriseRouteImport } from './routes/reprise'
@@ -59,6 +60,11 @@ const EntrepriseRoute = EntrepriseRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OffreRoute = OffreRouteImport.update({
@@ -115,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/entreprise': typeof EntrepriseRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/offre': typeof OffreRoute
   '/rendez-vous': typeof RendezVousRoute
   '/reprise': typeof RepriseRoute
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/entreprise': typeof EntrepriseRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/offre': typeof OffreRoute
   '/rendez-vous': typeof RendezVousRoute
   '/reprise': typeof RepriseRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/entreprise': typeof EntrepriseRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/offre': typeof OffreRoute
   '/rendez-vous': typeof RendezVousRoute
   '/reprise': typeof RepriseRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/entreprise'
     | '/llms.txt'
+    | '/mentions-legales'
     | '/offre'
     | '/rendez-vous'
     | '/reprise'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/entreprise'
     | '/llms.txt'
+    | '/mentions-legales'
     | '/offre'
     | '/rendez-vous'
     | '/reprise'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/entreprise'
     | '/llms.txt'
+    | '/mentions-legales'
     | '/offre'
     | '/rendez-vous'
     | '/reprise'
@@ -227,6 +239,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EntrepriseRoute: typeof EntrepriseRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
   OffreRoute: typeof OffreRoute
   RendezVousRoute: typeof RendezVousRoute
   RepriseRoute: typeof RepriseRoute
@@ -287,6 +300,13 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/offre': {
@@ -363,6 +383,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EntrepriseRoute: EntrepriseRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
   OffreRoute: OffreRoute,
   RendezVousRoute: RendezVousRoute,
   RepriseRoute: RepriseRoute,

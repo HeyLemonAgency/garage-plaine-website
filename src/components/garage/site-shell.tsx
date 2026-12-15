@@ -357,7 +357,10 @@ export function SiteFooter() {
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} Garage Carrosserie de la Plaine · Denges</span>
             <span>Concessionnaire officiel Suzuki · La Côte, Vaud</span>
-            <Link to="/confidentialite">Confidentialité</Link>
+            <nav className="footer-legal" aria-label="Informations légales">
+              <Link to="/mentions-legales">Mentions légales</Link>
+              <Link to="/confidentialite">Confidentialité</Link>
+            </nav>
           </div>
         </div>
       </footer>

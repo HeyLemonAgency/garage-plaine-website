@@ -122,6 +122,8 @@ export function siteGraph() {
         "@id": ids.garage,
         name: garage.name,
         alternateName: garage.alternateNames,
+        legalName: garage.legalName,
+        identifier: { "@type": "PropertyValue", propertyID: "IDE", value: garage.uid },
         description: garage.summary,
         url: absoluteUrl("/"),
         logo: absoluteUrl(LOGO_PATH),

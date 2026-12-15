@@ -19,6 +19,7 @@ describe("App routing", () => {
     "/reprise",
     "/offre",
     "/confidentialite",
+    "/mentions-legales",
   ])("matches the garage page %s", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);

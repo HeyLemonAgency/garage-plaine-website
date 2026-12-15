@@ -11111,3 +11111,10 @@ input[type="checkbox"] {
     justify-content: center;
   }
 }
+
+/* Footer: the legal notice and the privacy page side by side. */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}

@@ -27,6 +27,12 @@ export const garage = {
   name: "Garage Carrosserie de la Plaine",
   /** Names the garage also goes by (short form, logo); the name above is the one shown. */
   alternateNames: ["Garage de la Plaine", "Garage-Carrosserie de la Plaine"],
+  /**
+   * The company that publishes the site and answers for its data (JR, 15.12.2026), as the
+   * commercial register (Zefix) has it: seat in Denges, registry of the canton of Vaud.
+   */
+  legalName: "Garage de la Plaine Sàrl",
+  uid: "CHE-417.076.025",
   /** One factual paragraph for search engines and AI assistants (JSON-LD, llms.txt). */
   summary: `Le Garage Carrosserie de la Plaine (aussi appelé Garage de la Plaine) est le concessionnaire officiel Suzuki de Denges (VD), sur La Côte, à 5 minutes de Morges et 10 minutes de Lausanne. Concessionnaire Suzuki depuis ${suzukiYears} ans, il vend des Suzuki neuves et des occasions toutes marques, répare et entretient les véhicules de toutes marques dans son atelier mécanique, dispose d’une carrosserie et d’une station-service Jubin ouverte 24h/24. Un service de qualité depuis plus de 40 ans.`,
   address: "Route de la Plaine 20",

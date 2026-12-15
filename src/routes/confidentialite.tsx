@@ -43,8 +43,9 @@ function Confidentialite() {
           <div className="legal-text">
             <h2>Qui est responsable&nbsp;?</h2>
             <p>
-              Le {garage.name}, {garage.address}, {garage.locality}, est responsable des données
-              traitées par ce site. Pour toute question&nbsp;: {mail} ou le {garage.phone}.
+              {garage.legalName} ({garage.name}), {garage.address}, {garage.locality}, est
+              responsable des données traitées par ce site. Pour toute question&nbsp;: {mail} ou le{" "}
+              {garage.phone}.
             </p>
 
             <h2>Quand vous visitez le site</h2>
@@ -67,9 +68,9 @@ function Confidentialite() {
               répondre à votre demande, par le service concerné (vente, atelier ou carrosserie).
             </p>
             <p>
-              Votre demande arrive dans la console du garage, sur la plateforme de Lemon, le
-              prestataire qui gère ce site et cette console. Elle y est enregistrée en Suisse, à
-              Zurich, et le garage en reçoit une copie par e-mail. Ce site n’en garde aucune copie.
+              Votre demande arrive sur la plateforme de Lemon, le prestataire qui gère ce site. Elle
+              y est enregistrée en Suisse, à Zurich, et le garage la reçoit par e-mail. Ce site n’en
+              garde aucune copie.
             </p>
             <p>
               Au formulaire de reprise, vous pouvez joindre jusqu’à 5 photos ou documents (PDF) de
@@ -86,7 +87,7 @@ function Confidentialite() {
             <ul>
               <li>
                 <strong>Lemon</strong> (Suisse)&nbsp;: la plateforme qui reçoit les demandes des
-                formulaires et la console du garage.
+                formulaires et les transmet au garage.
               </li>
               <li>
                 <strong>Supabase</strong>&nbsp;: l’enregistrement des demandes et des fichiers
@@ -160,7 +161,7 @@ function Confidentialite() {
           <div>
             <h2>Nous contacter</h2>
             <p>
-              {garage.name} <br />
+              {garage.legalName} <br />
               {garage.address} <br />
               {garage.locality}
             </p>
