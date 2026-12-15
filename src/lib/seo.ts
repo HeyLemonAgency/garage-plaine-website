@@ -75,7 +75,7 @@ const people = {
     jobTitle: "Conseiller de vente",
     telephone: tel(team.vente.mobileHref),
     email: team.vente.email,
-    ...(team.vente.photo ? { image: absoluteUrl(team.vente.photo) } : {}),
+    ...(team.vente.photo ? { image: absoluteUrl(team.vente.photo.bust) } : {}),
     worksFor: { "@id": ids.garage },
   },
   atelier: {
@@ -85,6 +85,7 @@ const people = {
     jobTitle: "Atelier mécanique",
     hasCredential: { "@type": "EducationalOccupationalCredential", name: team.atelier.title },
     email: team.atelier.email,
+    ...(team.atelier.photo ? { image: absoluteUrl(team.atelier.photo.bust) } : {}),
     worksFor: { "@id": ids.garage },
   },
   carrosserie: {
@@ -96,6 +97,7 @@ const people = {
       .filter((a) => a.name === team.carrosserie.name)
       .map((a) => `${a.title} (${a.year})`),
     email: team.carrosserie.email,
+    ...(team.carrosserie.photo ? { image: absoluteUrl(team.carrosserie.photo.bust) } : {}),
     worksFor: { "@id": ids.garage },
   },
 };

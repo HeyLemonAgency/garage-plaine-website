@@ -4,16 +4,18 @@ import { garage, team, type Contact } from "@/lib/garage";
 import { openingStatus, type OpeningStatus } from "@/lib/opening";
 
 /**
- * A person's face: their portrait, or until one is supplied a neutral frame with a
- * silhouette (never invented faces). `className` gives the size and shape of each spot.
+ * A person's face: the close crop of their portrait, or until one is supplied a neutral frame
+ * with a silhouette (never invented faces). `className` gives the size and shape of each spot.
  */
 export function Portrait({ contact, className }: { contact: Contact; className: string }) {
   if (contact.photo)
     return (
       <img
         className={`portrait ${className}`}
-        src={contact.photo}
+        src={contact.photo.face}
         alt={`${contact.name}, ${contact.role}`}
+        width={320}
+        height={320}
         loading="lazy"
         decoding="async"
       />
@@ -163,11 +165,49 @@ export function TeamMember({
   );
 }
 
+/**
+ * « Vos interlocuteurs » (/contact, /entreprise): one card per person with their portrait.
+ * From tablets up the card shows the head and shoulders; on a phone, the close crop beside the
+ * name, the buttons below at full width.
+ */
+function TeamCard({ contact }: { contact: Contact }) {
+  return (
+    <article className="team-card reveal-on-scroll">
+      {contact.photo ? (
+        <picture className="team-card-photo">
+          <source media="(min-width: 700px)" srcSet={contact.photo.bust} />
+          <img
+            className="portrait"
+            src={contact.photo.face}
+            alt={`Portrait de ${contact.name}`}
+            width={320}
+            height={320}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      ) : (
+        <span className="team-card-photo staff-initials" aria-hidden="true">
+          {initials(contact.name)}
+        </span>
+      )}
+      <div className="team-card-id">
+        <div className="staff-role">
+          {contact.role}
+          {contact.title ? ` · ${contact.title}` : ""}
+        </div>
+        <h3>{contact.name}</h3>
+      </div>
+      <ContactActions contact={contact} className="team-card-actions" showEmail />
+    </article>
+  );
+}
+
 export function TeamGrid() {
   return (
-    <div className="staff-grid">
+    <div className="team-cards">
       {Object.values(team).map((contact) => (
-        <TeamMember contact={contact} key={contact.email + contact.name} />
+        <TeamCard contact={contact} key={contact.email + contact.name} />
       ))}
     </div>
   );

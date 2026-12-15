@@ -1,8 +1,14 @@
 // Verified garage facts (source: garageplaine.ch). Every page reads from here so the
 // contacts, hours and services stay identical across the site.
 
-// Real portraits, supplied by the garage (none yet for the workshop and the body shop).
+// Real portraits, supplied by the garage (studio photos, 15.12.2026), cropped alike: the head
+// and shoulders for the team cards, a closer crop of the face for the small round avatars.
 import tiagoPhoto from "@/assets/team-tiago-bessa.webp";
+import tiagoFace from "@/assets/team-tiago-bessa-visage.webp";
+import jeromePhoto from "@/assets/team-jerome-baatard.webp";
+import jeromeFace from "@/assets/team-jerome-baatard-visage.webp";
+import marcoPhoto from "@/assets/team-marco-da-silva.webp";
+import marcoFace from "@/assets/team-marco-da-silva-visage.webp";
 
 /**
  * Years the garage has been Suzuki's partner (official dealer): 30, as the garage said on
@@ -90,8 +96,12 @@ export type Contact = {
    * workshop, at the garage's request of 03.12.2026).
    */
   whatsapp?: string | false;
-  /** A real portrait (imported from src/assets); without one, a "photo à venir" frame shows. */
-  photo?: string;
+  /**
+   * A real portrait (imported from src/assets): `bust` (720 px, head and shoulders) for the
+   * team cards, `face` (320 px, closer) for the round avatars. Without one, initials or a
+   * neutral silhouette show (never an invented face).
+   */
+  photo?: { bust: string; face: string };
   /** « pour l’atelier mécanique »: who a message to the garage's WhatsApp is for. */
   forWhom?: string;
 };
@@ -104,7 +114,7 @@ export const team = {
     mobile: "079 108 92 99",
     mobileHref: "tel:+41791089299",
     whatsapp: "https://wa.me/41791089299",
-    photo: tiagoPhoto,
+    photo: { bust: tiagoPhoto, face: tiagoFace },
   },
   atelier: {
     role: "Atelier mécanique",
@@ -113,12 +123,14 @@ export const team = {
     title: "Brevet fédéral",
     email: "jerome.baatard@garageplaine.ch",
     whatsapp: false,
+    photo: { bust: jeromePhoto, face: jeromeFace },
   },
   carrosserie: {
     role: "Carrosserie",
     forWhom: "la carrosserie",
     name: "Marco Da Silva",
     email: "marco.dasilva@garageplaine.ch",
+    photo: { bust: marcoPhoto, face: marcoFace },
   },
 } satisfies Record<string, Contact>;
 
