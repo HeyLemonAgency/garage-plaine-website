@@ -48,7 +48,7 @@ function Carrosserie() {
               className="hero-ghost"
               href={whatsappHref(
                 team.carrosserie,
-                "Bonjour, pour la carrosserie (Marco Da Silva) : voici des photos des dégâts de ma voiture.",
+                "Bonjour Marco, voici des photos des dégâts de ma voiture.",
               )}
               target="_blank"
               rel="noreferrer"

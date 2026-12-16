@@ -47,7 +47,10 @@ export const garage = {
   instagram: "https://www.instagram.com/carrosserie_de_la_plaine/",
   phone: "021 801 68 42",
   phoneHref: "tel:+41218016842",
-  /** The garage's WhatsApp: Tiago Bessa's mobile, until the workshop and body shop give theirs. */
+  /**
+   * The garage's WhatsApp: Tiago Bessa's mobile. The body shop has its own (Marco Da Silva's
+   * mobile, JR 16.12.2026); the workshop offers none.
+   */
   whatsapp: "https://wa.me/41791089299",
   email: "vente@garageplaine.ch",
   inventory:
@@ -143,6 +146,8 @@ export const team = {
     email: "marco.dasilva@garageplaine.ch",
     mobile: "076 407 18 99",
     mobileHref: "tel:+41764071899",
+    // Photos of damage go straight to Marco (JR, 16.12.2026).
+    whatsapp: "https://wa.me/41764071899",
     landline: true,
     photo: { bust: marcoPhoto, face: marcoFace },
   },
