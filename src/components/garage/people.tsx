@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Mail, Phone, UserRound } from "lucide-react";
+import { Mail, Phone, Smartphone, UserRound } from "lucide-react";
 import { garage, team, type Contact } from "@/lib/garage";
 import { openingStatus, type OpeningStatus } from "@/lib/opening";
 
@@ -52,7 +52,10 @@ export function whatsappHref(contact: Contact, text?: string): string {
   return `${own ?? garage.whatsapp}?text=${encodeURIComponent(text ?? opening)}`;
 }
 
-/** The same three ways to reach anyone on the site: call, WhatsApp, e-mail. */
+/**
+ * The same three ways to reach anyone on the site: call, WhatsApp, e-mail. A contact with
+ * `landline` gets two calls: the garage's number first, then their mobile.
+ */
 export function ContactActions({
   contact,
   className = "",
@@ -67,10 +70,27 @@ export function ContactActions({
     : { href: garage.phoneHref, label: garage.phone };
   return (
     <div className={`contact-actions ${className}`}>
-      <a className="contact-action contact-action-call" href={phone.href}>
-        <Phone aria-hidden="true" />
-        <span>{phone.label}</span>
-      </a>
+      {contact.landline && contact.mobileHref ? (
+        <>
+          <a className="contact-action contact-action-call" href={garage.phoneHref}>
+            <Phone aria-hidden="true" />
+            <span>{garage.phone}</span>
+          </a>
+          <a
+            className="contact-action contact-action-mobile"
+            href={contact.mobileHref}
+            aria-label={`Appeler ${contact.name} au ${contact.mobile}`}
+          >
+            <Smartphone aria-hidden="true" />
+            <span>{contact.mobile}</span>
+          </a>
+        </>
+      ) : (
+        <a className="contact-action contact-action-call" href={phone.href}>
+          <Phone aria-hidden="true" />
+          <span>{phone.label}</span>
+        </a>
+      )}
       {hasWhatsapp(contact) && (
         <a
           className="contact-action contact-action-wa"

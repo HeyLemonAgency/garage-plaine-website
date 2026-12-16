@@ -96,6 +96,7 @@ const people = {
     award: apprenticeAwards
       .filter((a) => a.name === team.carrosserie.name)
       .map((a) => `${a.title} (${a.year})`),
+    telephone: tel(team.carrosserie.mobileHref),
     email: team.carrosserie.email,
     ...(team.carrosserie.photo ? { image: absoluteUrl(team.carrosserie.photo.bust) } : {}),
     worksFor: { "@id": ids.garage },

@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type ComponentType,
   type CSSProperties,
   type PointerEvent,
 } from "react";
@@ -13,31 +14,48 @@ import {
   BrushCleaning,
   CarFront,
   Droplets,
+  Gem,
   Gift,
-  Hammer,
   Lightbulb,
   RotateCcw,
   ShieldCheck,
   Sparkles,
   SprayCan,
   Ticket,
-  type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { bodyworkFacts, bodyworkServices, garage, team, type BodyworkIcon } from "@/lib/garage";
-// Illustration, not the garage's own work: public-domain photo (CC0) from rawpixel,
-// https://www.rawpixel.com/image/6040328
-import polishPhoto from "@/assets/bodywork-polish.webp";
+// The body shop's own photo (Marco Da Silva, 16.12.2026), cropped to the frame (3:2).
+import polishPhoto from "@/assets/bodywork-polish-porsche.webp";
 import { ContactActions, Portrait } from "./people";
 
-const icons: Record<BodyworkIcon, LucideIcon> = {
+/** A windscreen and its wiper, drawn like the Lucide icons (Lucide has no windscreen). */
+function Windscreen() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7.5 5h9l4 13h-17z" />
+      <path d="m9 18 5-8.5" />
+    </svg>
+  );
+}
+
+const icons: Record<BodyworkIcon, ComponentType> = {
   claims: ShieldCheck,
   car: CarFront,
-  restore: Hammer,
+  detailing: Gem,
   paint: SprayCan,
   polish: Sparkles,
   protect: Droplets,
   rust: BrushCleaning,
+  glass: Windscreen,
 };
 
 /** Polishing pad radius, as a share of the photo's width. */
@@ -262,7 +280,7 @@ function PolishReveal({ src, alt }: { src: string; alt: string }) {
           if (engine.current) engine.current.last = null;
         }}
       >
-        <img src={src} alt={alt} className="polish-base" width={1024} height={683} loading="lazy" />
+        <img src={src} alt={alt} className="polish-base" width={1200} height={800} loading="lazy" />
         <span className="polish-haze" aria-hidden="true" />
         <canvas ref={canvas} className="polish-canvas" aria-hidden="true" />
         <span className="polish-sheen" aria-hidden="true" />
@@ -339,9 +357,10 @@ export function BodyworkSection() {
             <div className="eyebrow">La carrosserie</div>
             <h2>Retrouver le plaisir d’une voiture impeccable.</h2>
             <p>
-              De la réparation à la restauration, notre carrosserie vous accompagne et prend en
-              charge les formalités administratives avec les assurances. Nous utilisons des
-              peintures hydrosolubles (à base d’eau).
+              De la réparation aux retouches esthétiques, notre carrosserie prend soin de votre
+              véhicule et simplifie vos démarches administratives auprès des assurances. Nous
+              utilisons des peintures hydrosolubles (à base d’eau) pour vous offrir une finition
+              soignée et durable.
             </p>
             <dl className="bodywork-figures">
               {bodyworkFacts.figures.map((f) => (
@@ -352,7 +371,10 @@ export function BodyworkSection() {
               ))}
             </dl>
           </div>
-          <PolishReveal src={polishPhoto} alt="Phare et carrosserie lustrée d’un coupé gris" />
+          <PolishReveal
+            src={polishPhoto}
+            alt="L’avant d’une Porsche noire lustrée à la carrosserie, les lampes de l’atelier s’y reflètent"
+          />
         </div>
 
         <ul className="bodywork-grid" ref={grid} aria-label="Prestations de carrosserie">

@@ -5822,6 +5822,44 @@ img.telltale-avatar {
   width: 14px;
   height: 14px;
 }
+/* Eight services, then the body shop's contact on its own row, across the grid. */
+.telltale-contact {
+  grid-column: 1 / -1;
+}
+@media (min-width: 601px) {
+  .telltale-contact {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 18px;
+    row-gap: 2px;
+    align-items: center;
+    min-height: 0;
+  }
+  .telltale-contact .telltale-avatar {
+    grid-row: 1 / 3;
+    margin-bottom: 0;
+  }
+  .telltale-contact .telltale-role {
+    align-self: end;
+  }
+  .telltale-contact strong {
+    align-self: start;
+  }
+  .telltale-contact .contact-actions {
+    grid-column: 2;
+    margin-top: 10px;
+  }
+}
+@media (min-width: 1001px) {
+  .telltale-contact {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .telltale-contact .contact-actions {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    margin-top: 0;
+  }
+}
 .bodywork-foot {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -9308,9 +9346,8 @@ body:has(.mobile-toggle[aria-expanded="true"]) .mobile-call {
     grid-column: span 3;
   }
 }
-/* Body shop: the contact tile (and the tile before it) take the full row on large phones. */
+/* Body shop on large phones: a last service left alone on its row takes the full row. */
 @media (min-width: 381px) and (max-width: 600px) {
-  .telltale-contact,
   .bodywork-grid > .telltale:nth-last-child(2):nth-child(odd) {
     grid-column: 1 / -1;
   }

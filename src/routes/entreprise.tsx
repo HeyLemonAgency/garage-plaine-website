@@ -56,7 +56,7 @@ function Entreprise() {
               items={[
                 "Véhicules neufs Suzuki et occasions toutes marques",
                 "Atelier mécanique avec appareils de diagnostic de pointe",
-                "Carrosserie, réparation et restauration",
+                "Carrosserie, réparation et detailing",
                 "Station-service Jubin accessible 24h/24 et 7j/7",
               ]}
             />

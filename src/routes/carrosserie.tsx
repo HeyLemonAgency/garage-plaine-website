@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight, Phone, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageIntro, photos } from "@/components/garage/sections";
 import { BodyworkSection } from "@/components/garage/bodywork";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/carrosserie")({
       title: "Carrosserie à Denges",
       crumb: "Carrosserie",
       description:
-        "Carrosserie à Denges : sinistres réglés avec votre assurance, 8 véhicules de remplacement, peinture et restauration. Travaux garantis, selon conditions.",
+        "Carrosserie à Denges : sinistres réglés avec votre assurance, 5 véhicules de remplacement, peinture et detailing. Travaux garantis, selon conditions.",
       faqs: faqs.carrosserie,
     }),
   component: Carrosserie,
@@ -28,11 +28,11 @@ function Carrosserie() {
       <PageIntro
         label="Carrosserie"
         title="Votre carrosserie à Denges."
-        description="Sinistre, peinture, restauration : nous réparons votre voiture et réglons les formalités avec votre assurance. Huit véhicules de remplacement vous gardent mobile."
+        description="Sinistre, peinture, detailing : nous réparons votre voiture et réglons les formalités avec votre assurance. Cinq véhicules de remplacement vous gardent mobile."
         image={{
-          src: photos.bodyworkHd,
-          alt: "L’avant d’une Ford Mustang ancienne, calandre et chromes",
-          position: "55% 50%",
+          src: photos.bodyworkFront,
+          alt: "Une Lamborghini vert lime devant la Carrosserie de la Plaine, à Denges",
+          position: "50% 66%",
         }}
         actions={
           <>
@@ -58,6 +58,13 @@ function Carrosserie() {
             </a>
             <a className="hero-ghost" href={garage.phoneHref}>
               <Phone /> {garage.phone}
+            </a>
+            <a
+              className="hero-ghost"
+              href={team.carrosserie.mobileHref}
+              aria-label={`Appeler ${team.carrosserie.name} au ${team.carrosserie.mobile}`}
+            >
+              <Smartphone /> {team.carrosserie.mobile}
             </a>
           </>
         }

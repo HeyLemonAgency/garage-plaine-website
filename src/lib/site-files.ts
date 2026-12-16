@@ -37,7 +37,7 @@ export const sitePages = [
     name: "Carrosserie",
     priority: 0.9,
     about:
-      "Sinistres réglés avec l’assurance, 8 véhicules de remplacement, peinture, restauration, polissage.",
+      "Sinistres réglés avec l’assurance, 5 véhicules de remplacement, peinture, detailing, polissage, traitement céramique, vitres et pare-brise.",
   },
   {
     path: "/atelier",

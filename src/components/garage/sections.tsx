@@ -46,7 +46,7 @@ import fuel from "@/assets/fuel.webp";
 import workshopTour from "@/assets/workshop-tour.webp";
 import fuelHd from "@/assets/fuel-hd.webp";
 import garageHd from "@/assets/garage-hd.webp";
-import bodyworkHd from "@/assets/bodywork-hd.webp";
+import bodyworkFront from "@/assets/bodywork-lamborghini.webp";
 import suzukiFront from "@/assets/suzuki-front-lake.webp";
 import suzukiRear from "@/assets/suzuki-rear-lake.webp";
 import workshopIllustration from "@/assets/workshop-illustration.webp";
@@ -62,8 +62,9 @@ export const photos = {
   fuel,
   /** Wide, high-definition versions (light and sky retouched, nothing added). */
   fuelHd,
-  bodyworkHd,
   garageHd,
+  /** In front of the body shop, its sign above (Marco Da Silva's choice for the banner, 16.12.2026). */
+  bodyworkFront,
 };
 
 /**
@@ -117,8 +118,8 @@ const intents: Intent[] = [
     id: "carrosserie",
     tab: "Carrosserie",
     icon: SprayCan,
-    title: "Réparer, repeindre, restaurer",
-    text: "Nous gérons les formalités avec votre assurance, et 8 véhicules de remplacement sont à disposition.",
+    title: "Réparer, repeindre, sublimer",
+    text: "Nous gérons les formalités avec votre assurance, et 5 véhicules de remplacement sont à disposition.",
     contact: team.carrosserie,
     phone: garage.phone,
     phoneHref: garage.phoneHref,

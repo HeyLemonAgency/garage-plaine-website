@@ -103,6 +103,11 @@ export type Contact = {
    */
   whatsapp?: string | false;
   /**
+   * The garage's number is offered too, before the mobile: the body shop gives both, as on its
+   * sign (021 801 68 42 / 076 407 18 99, Marco Da Silva, 16.12.2026).
+   */
+  landline?: boolean;
+  /**
    * A real portrait (imported from src/assets): `bust` (720 px, head and shoulders) for the
    * team cards, `face` (320 px, closer) for the round avatars. Without one, initials or a
    * neutral silhouette show (never an invented face).
@@ -136,6 +141,9 @@ export const team = {
     forWhom: "la carrosserie",
     name: "Marco Da Silva",
     email: "marco.dasilva@garageplaine.ch",
+    mobile: "076 407 18 99",
+    mobileHref: "tel:+41764071899",
+    landline: true,
     photo: { bust: marcoPhoto, face: marcoFace },
   },
 } satisfies Record<string, Contact>;
@@ -288,7 +296,7 @@ export const services = [
   {
     id: "carrosserie",
     title: "Carrosserie",
-    short: "Réparation, peinture et restauration, avec la gestion des sinistres.",
+    short: "Réparation, peinture et detailing, avec la gestion des sinistres.",
     icon: "spray",
     cta: "Découvrir la carrosserie",
   },
@@ -301,17 +309,22 @@ export const services = [
   },
 ] as const;
 
+/** The body shop's services, in Marco Da Silva's words (comments of 16.12.2026). */
 export const bodyworkServices = [
-  { icon: "claims", title: "Sinistres", text: "Gestion des sinistres avec les assurances" },
   {
-    icon: "car",
-    title: "Voiture de remplacement",
-    text: "8 véhicules de remplacement à disposition",
+    icon: "claims",
+    title: "Sinistres",
+    text: "Prise en charge de votre sinistre et gestion des démarches auprès de votre assurance",
   },
   {
-    icon: "restore",
-    title: "Restauration",
-    text: "Restauration de véhicules, expertise et devis personnalisés",
+    icon: "car",
+    title: "Voitures de remplacement",
+    text: "5 véhicules à votre disposition pour rester mobile pendant les réparations",
+  },
+  {
+    icon: "detailing",
+    title: "Detailing automobile",
+    text: "Nettoyage approfondi et préparation esthétique intérieure et extérieure pour sublimer votre véhicule dans les moindres détails",
   },
   { icon: "paint", title: "Peinture", text: "Peinture partielle ou complète" },
   {
@@ -319,8 +332,9 @@ export const bodyworkServices = [
     title: "Polissage",
     text: "Polissage de la carrosserie et des optiques de phares",
   },
-  { icon: "protect", title: "Protection", text: "Traitement Teflon et traitement de corps creux" },
+  { icon: "protect", title: "Protection", text: "Traitement céramique" },
   { icon: "rust", title: "Anti-rouille", text: "Suppression de la rouille fine" },
+  { icon: "glass", title: "Vitres", text: "Remplacement de pare-brise ou tout type de vitres" },
 ] as const;
 
 export type BodyworkIcon = (typeof bodyworkServices)[number]["icon"];
@@ -328,14 +342,13 @@ export type BodyworkIcon = (typeof bodyworkServices)[number]["icon"];
 /** Key figures and terms of the bodywork shop, as published by the garage. */
 export const bodyworkFacts = {
   figures: [
-    { value: "8", label: "véhicules de remplacement" },
+    { value: "5", label: "véhicules de remplacement" },
     { value: "À vie", label: "travaux garantis, selon conditions" },
     { value: "H₂O", label: "peintures hydrosolubles" },
   ],
   warranty:
     "Les réparations sont réalisées avec des pièces d’origine, dans le respect des garanties constructeur. Les travaux sont garantis à vie, selon conditions : contactez la carrosserie pour connaître les modalités applicables.",
-  windscreen:
-    "Pour tout remplacement de pare-brise, une vignette autoroutière ou un bon d’essence est offert.",
+  windscreen: "Pour tout remplacement de pare-brise, une vignette autoroutière est offerte.",
   advice: "Des conseils d’entretien gratuits, donnés par un professionnel de la carrosserie.",
   gifts:
     "Une idée cadeau : demandez nos packs d’entretien personnalisés, composés selon votre budget.",
@@ -448,7 +461,7 @@ export const faqs = {
     },
     {
       q: "Comment prendre rendez-vous au garage ?",
-      a: `Par téléphone : au ${tel(garage.phone)} pour l’atelier et la carrosserie, au ${tel(team.vente.mobile)} pour la vente et les essais. La personne du service concerné fixe le rendez-vous avec vous.`,
+      a: `Par téléphone : au ${tel(garage.phone)} pour l’atelier, au ${tel(garage.phone)} ou au ${tel(team.carrosserie.mobile)} pour la carrosserie, au ${tel(team.vente.mobile)} pour la vente et les essais. La personne du service concerné fixe le rendez-vous avec vous.`,
     },
     {
       q: "Peut-on faire le plein en dehors des heures d’ouverture ?",
@@ -462,7 +475,7 @@ export const faqs = {
     },
     {
       q: "Aurai-je une voiture de remplacement pendant les travaux ?",
-      a: "La carrosserie dispose de 8 véhicules de remplacement pour vous garder mobile pendant les réparations.",
+      a: "La carrosserie dispose de 5 véhicules de remplacement pour vous garder mobile pendant les réparations.",
     },
     {
       q: "Les réparations de carrosserie sont-elles garanties ?",
@@ -470,7 +483,7 @@ export const faqs = {
     },
     {
       q: "Y a-t-il une offre lors du remplacement d’un pare-brise ?",
-      a: "Oui : pour tout remplacement de pare-brise, une vignette autoroutière ou un bon d’essence est offert.",
+      a: "Oui : pour tout remplacement de pare-brise, une vignette autoroutière est offerte. La carrosserie remplace aussi tout type de vitres.",
     },
   ],
   atelier: [
