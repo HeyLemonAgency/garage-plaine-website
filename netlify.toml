@@ -10,8 +10,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # version de test : à retirer au lancement du site (docs/RETOURS.md de lemon-plateforme)
-  LEMON_RELECTURE = "1"
+  # Since the launch on garageplaine.ch (17.12.2026) this Netlify site is production: never set
+  # LEMON_RELECTURE here again (it would show the « Commenter » review layer to every visitor).
 
 # Security headers, the same as public/_headers and src/lib/security-headers.ts (a test checks
 # all three). Netlify applies them to the files it serves itself; src/server.ts sends them on
