@@ -7,8 +7,11 @@ declare const __LEMON_RELECTURE__: boolean | undefined;
 
 const FALLBACK = "https://garage-plaine.netlify.app";
 
+// Netlify gives the custom domain as http:// until its certificate exists (the first build after
+// connecting garageplaine.ch): the site is only ever served over HTTPS, so its address always is.
 export const SITE_URL = (typeof __SITE_URL__ === "string" && __SITE_URL__ ? __SITE_URL__ : FALLBACK)
   .trim()
+  .replace(/^http:\/\//i, "https://")
   .replace(/\/+$/, "");
 
 /**
